@@ -1,0 +1,21 @@
+{
+  "name": "homeserviceapp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "npx browser-sync start --server public --files public --index index.html --port 3000 --no-notify"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "browser-sync": "^3.0.4"
+  }
+}

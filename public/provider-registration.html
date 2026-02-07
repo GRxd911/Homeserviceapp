@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provider Registration - Home Service Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        /* Specific styles for multi-step form */
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+
+        .progress-step {
+            width: 35px;
+            height: 35px;
+            background: #1e293b;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active {
+            border-color: var(--accent-color);
+            background: var(--accent-color);
+            color: white;
+            box-shadow: 0 0 15px rgba(96, 165, 250, 0.5);
+        }
+
+        .progress-step.completed {
+            background: #10b981;
+            border-color: #10b981;
+            color: white;
+        }
+
+        .verification-notice {
+            background: rgba(96, 165, 250, 0.1);
+            border: 1px solid var(--accent-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .verification-notice ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        .verification-notice li {
+            margin-bottom: 5px;
+            color: var(--text-white);
+        }
+
+        .review-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .review-section h3 {
+            margin-top: 0;
+            font-size: 1rem;
+            color: var(--accent-color);
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 5px;
+        }
+
+        .review-section p {
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Step 1: Basic Information -->
+        <section id="step-1" class="screen">
+            <button class="back-btn" onclick="window.location.href='index.html'">← Back</button>
+
+            <div class="signup-form">
+                <div class="progress-bar">
+                    <div class="progress-step active">1</div>
+                    <div class="progress-step">2</div>
+                    <div class="progress-step">3</div>
+                    <div class="progress-step">4</div>
+                </div>
+
+                <h2>Become a Provider</h2>
+                <p class="instruction">Step 1 of 4: Basic Information</p>
+
+                <div class="input-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="provider-name" placeholder="Juan Dela Cruz" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="provider-email" placeholder="juan@example.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="provider-phone" placeholder="+63 912 345 6789" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password *</label>
+                    <input type="password" id="provider-password" placeholder="••••••••" required>
+                </div>
+
+                <button class="primary-btn" onclick="nextStep(2)">Next: Professional Details →</button>
+            </div>
+        </section>
+
+        <!-- Step 2: Professional Details -->
+        <section id="step-2" class="screen hidden">
+            <button class="back-btn" onclick="showStep(1)">← Back</button>
+
+            <div class="signup-form">
+                <div class="progress-bar">
+                    <div class="progress-step completed">✓</div>
+                    <div class="progress-step active">2</div>
+                    <div class="progress-step">3</div>
+                    <div class="progress-step">4</div>
+                </div>
+
+                <h2>Professional Details</h2>
+                <p class="instruction">Step 2 of 4: Tell us about your skills</p>
+
+                <div class="input-group">
+                    <label>Primary Service *</label>
+                    <select id="provider-service" required>
+                        <option value="">Select your main service</option>
+                        <option value="Hilot / Massage Therapy">Hilot / Massage Therapy</option>
+                        <option value="Electrician">Electrician</option>
+                        <option value="Plumber">Plumber</option>
+                        <option value="Carpenter">Carpenter</option>
+                        <option value="House Cleaning">House Cleaning</option>
+                        <option value="Mechanic">Mechanic</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Years of Experience *</label>
+                    <select id="provider-experience" required>
+                        <option value="">Select experience</option>
+                        <option value="Less than 1 year">Less than 1 year</option>
+                        <option value="1-3 years">1-3 years</option>
+                        <option value="3-5 years">3-5 years</option>
+                        <option value="5-10 years">5-10 years</option>
+                        <option value="10+ years">10+ years</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Service Area *</label>
+                    <input type="text" id="provider-area" placeholder="e.g., Dumaguete City, Valencia" required>
+                </div>
+
+                <button class="primary-btn" onclick="nextStep(3)">Next: Verification Documents →</button>
+            </div>
+        </section>
+
+        <!-- Step 3: ID Verification -->
+        <section id="step-3" class="screen hidden">
+            <button class="back-btn" onclick="showStep(2)">← Back</button>
+
+            <div class="signup-form">
+                <div class="progress-bar">
+                    <div class="progress-step completed">✓</div>
+                    <div class="progress-step completed">✓</div>
+                    <div class="progress-step active">3</div>
+                    <div class="progress-step">4</div>
+                </div>
+
+                <h2>Identity Verification</h2>
+                <p class="instruction">Step 3 of 4: Upload your documents for the LGU Admin to review.</p>
+
+                <div class="verification-notice">
+                    <p>📋 <strong>Required Documents:</strong></p>
+                    <ul>
+                        <li>Valid Government ID (Front & Back)</li>
+                        <li>Brgy. Clearance or Proof of Address</li>
+                        <li>Professional Certificates (if applicable)</li>
+                    </ul>
+                </div>
+
+                <div class="input-group">
+                    <label>Government ID (Front) *</label>
+                    <input type="file" id="id-front" accept="image/*,.pdf" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Government ID (Back) *</label>
+                    <input type="file" id="id-back" accept="image/*,.pdf" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Proof of Address *</label>
+                    <input type="file" id="proof-address" accept="image/*,.pdf" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Professional Certificates</label>
+                    <input type="file" id="certificate" accept="image/*,.pdf" multiple>
+                    <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 5px;">Upload TESDA, DOH, or other relevant
+                        certificates.</p>
+                </div>
+
+                <button class="primary-btn" onclick="nextStep(4)">Next: Review & Submit →</button>
+            </div>
+        </section>
+
+        <!-- Step 4: Review & Submit -->
+        <section id="step-4" class="screen hidden">
+            <button class="back-btn" onclick="showStep(3)">← Back</button>
+
+            <div class="signup-form">
+                <div class="progress-bar">
+                    <div class="progress-step completed">✓</div>
+                    <div class="progress-step completed">✓</div>
+                    <div class="progress-step completed">✓</div>
+                    <div class="progress-step active">4</div>
+                </div>
+
+                <h2>Review & Submit</h2>
+                <p class="instruction">Please review your details before submitting.</p>
+
+                <div class="review-section">
+                    <h3>Personal Info</h3>
+                    <p><strong>Name:</strong> <span id="review-name"></span></p>
+                    <p><strong>Phone:</strong> <span id="review-phone"></span></p>
+                </div>
+
+                <div class="review-section">
+                    <h3>Professional Info</h3>
+                    <p><strong>Service:</strong> <span id="review-service"></span></p>
+                    <p><strong>Experience:</strong> <span id="review-experience"></span></p>
+                    <p><strong>Area:</strong> <span id="review-area"></span></p>
+                </div>
+
+                <button class="primary-btn" onclick="submitApplication()">Submit Application →</button>
+            </div>
+        </section>
+
+        <!-- Success Screen -->
+        <section id="step-success" class="screen hidden">
+            <div class="signup-form" style="text-align: center; padding-top: 50px;">
+                <div style="font-size: 5rem; margin-bottom: 20px;">✅</div>
+                <h2>Application Submitted!</h2>
+                <p class="instruction">Your application has been sent to the LGU Admin for verification.</p>
+
+                <div class="verification-notice" style="text-align: left; margin: 30px 0;">
+                    <p><strong>Next Steps:</strong></p>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>Admin reviews your account (24-48 hrs)</li>
+                        <li>You'll receive an email upon approval</li>
+                        <li>Once approved, you can login to accept jobs</li>
+                    </ol>
+                </div>
+
+                <button class="primary-btn" onclick="window.location.href='index.html'">Back to Home</button>
+            </div>
+        </section>
+        <!-- Notification Modal -->
+        <div id="notification-modal" class="modal-overlay">
+            <div class="modal-content" style="max-width: 400px; text-align: center;">
+                <div class="modal-header" style="justify-content: center;">
+                    <h2 id="noti-title">Notification</h2>
+                </div>
+                <div class="modal-body">
+                    <p id="noti-message" style="margin-bottom: 20px; color: #cbd5e1;"></p>
+                    <div style="font-size: 3rem; margin: 10px 0;" id="noti-icon">🔔</div>
+                </div>
+                <div class="modal-footer" style="justify-content: center;">
+                    <button class="btn-primary" onclick="closeNotiModal()">Understood</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+
+    <script src="js/provider-registration.js"></script>
+</body>
+
+</html>

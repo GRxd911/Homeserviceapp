@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Service Connect - Dumaguete City</title>
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1e293b">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- 1. Landing/Onboarding Screen -->
+        <section id="screen-landing" class="screen">
+            <div class="hero">
+                <div class="logo-area">
+                    <div class="icon-circle">🏠</div>
+                    <h1>Home Service <span>Connect</span></h1>
+                    <p class="tagline">Your trusted local service marketplace</p>
+                </div>
+            </div>
+
+            <div class="onboarding">
+                <h2 class="welcome-text">Welcome!</h2>
+                <p class="instruction">Choose how you'd like to get started:</p>
+
+                <div class="role-cards">
+                    <div class="role-card" onclick="showScreen('screen-auth-choice', 'Client')">
+                        <div class="card-content">
+                            <div class="card-icon">👤</div>
+                            <div class="card-text">
+                                <h3>I need a Service</h3>
+                                <p>Book trusted local professionals</p>
+                            </div>
+                        </div>
+                        <div class="card-arrow">→</div>
+                    </div>
+
+                    <div class="role-card" onclick="showScreen('screen-auth-choice', 'Provider')">
+                        <div class="card-content">
+                            <div class="card-icon">💼</div>
+                            <div class="card-text">
+                                <h3>I am a Provider</h3>
+                                <p>Offer your skills and earn</p>
+                            </div>
+                        </div>
+                        <div class="card-arrow">→</div>
+                    </div>
+                </div>
+            </div>
+
+            <footer>
+                <p>&copy; 2026 Home Service Connect. Dumaguete City & Beyond.</p>
+            </footer>
+        </section>
+
+        <!-- 2. Auth Choice Screen -->
+        <section id="screen-auth-choice" class="screen hidden">
+            <button class="back-btn" onclick="showScreen('screen-landing')">← Back</button>
+
+            <div class="onboarding">
+                <h2 class="welcome-text">Welcome!</h2>
+                <p class="instruction">Continue as <span id="selected-role-auth">Client</span></p>
+
+                <div class="role-cards">
+                    <div class="role-card" onclick="showScreen('screen-login')">
+                        <div class="card-content">
+                            <div class="card-icon">🔑</div>
+                            <div class="card-text">
+                                <h3>Sign In</h3>
+                                <p>I already have an account</p>
+                            </div>
+                        </div>
+                        <div class="card-arrow">→</div>
+                    </div>
+
+                    <div class="role-card" onclick="showScreen('screen-signup')">
+                        <div class="card-content">
+                            <div class="card-icon">✨</div>
+                            <div class="card-text">
+                                <h3>Create Account</h3>
+                                <p>I'm new here</p>
+                            </div>
+                        </div>
+                        <div class="card-arrow">→</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Login Screen -->
+        <section id="screen-login" class="screen hidden">
+            <button class="back-btn" onclick="showScreen('screen-auth-choice')">← Back</button>
+
+            <div class="signup-form">
+                <h2>Sign In</h2>
+                <p class="instruction">Welcome back, <span id="selected-role-login">Client</span>!</p>
+
+                <div class="input-group">
+                    <label>Phone Number or Email</label>
+                    <input type="text" id="login-identifier" placeholder="+63 912 345 6789">
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••">
+                </div>
+
+                <button class="primary-btn" onclick="handleLogin()">Sign In →</button>
+
+                <p style="text-align: center; margin-top: 20px; color: var(--text-muted); font-size: 0.9rem;">
+                    Don't have an account?
+                    <a href="#" onclick="showScreen('screen-signup'); return false;"
+                        style="color: var(--accent-color);">Create one</a>
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. Create Account Screen -->
+        <section id="screen-signup" class="screen hidden">
+            <button class="back-btn" onclick="showScreen('screen-auth-choice')">← Back</button>
+
+            <div class="signup-form">
+                <h2 id="signup-title">Create Account</h2>
+                <p class="instruction">Join as <span id="selected-role">Client</span></p>
+
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" id="signup-name" placeholder="Juan Dela Cruz" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" id="signup-email" placeholder="juan@example.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="signup-phone" placeholder="+63 912 345 6789" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="signup-password" placeholder="••••••••" required>
+                </div>
+
+                <button class="primary-btn" onclick="handleSignup()">Create Account →</button>
+
+                <p style="text-align: center; margin-top: 20px; color: var(--text-muted); font-size: 0.9rem;">
+                    Already have an account?
+                    <a href="#" onclick="showScreen('screen-login'); return false;"
+                        style="color: var(--accent-color);">Sign in</a>
+                </p>
+            </div>
+        </section>
+        <!-- Notification Modal -->
+        <div id="notification-modal" class="modal-overlay">
+            <div class="modal-content" style="max-width: 400px; text-align: center;">
+                <div class="modal-header" style="justify-content: center;">
+                    <h2 id="noti-title">Notification</h2>
+                </div>
+                <div class="modal-body">
+                    <p id="noti-message" style="margin-bottom: 20px; color: #cbd5e1;"></p>
+                    <div style="font-size: 3rem; margin: 10px 0;" id="noti-icon">🔔</div>
+                </div>
+                <div class="modal-footer" style="justify-content: center;">
+                    <button class="primary-btn" onclick="closeNotiModal()"
+                        style="width: auto; padding: 10px 30px;">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+
+    <script src="js/navigation.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

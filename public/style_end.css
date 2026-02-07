@@ -1,0 +1,4 @@
+/* Footer (Hide on Dashboards) */
+.screen:not(#screen-landing)~footer {
+    display: none;
+}

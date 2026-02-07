@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Setup - Home Service Connect</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+
+<body class="admin-body"
+    style="background: #0f172a; color: white; font-family: 'Outfit', sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh;">
+    <div class="app-container" style="max-width: 400px; height: auto; padding: 30px; border-radius: 20px;">
+        <h1 style="text-align: center; margin-bottom: 10px;">🛡️ Admin Setup</h1>
+        <p style="text-align: center; color: #94a3b8; margin-bottom: 30px;">Create your official Admin account in
+            Supabase</p>
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="setup-name" placeholder="e.g. Admin Juan">
+        </div>
+
+        <div class="input-group">
+            <label>Email Address (Username)</label>
+            <input type="email" id="setup-email" placeholder="admin@example.com">
+        </div>
+
+        <div class="input-group">
+            <label>Create Password</label>
+            <input type="password" id="setup-password" placeholder="••••••••">
+        </div>
+
+        <div class="input-group">
+            <label>Government Office</label>
+            <select id="setup-office"
+                style="width: 100%; background: #334155; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 15px; color: white; outline: none;">
+                <option value="Dumaguete Health Office">Dumaguete Health Office</option>
+                <option value="Mayor's Office">Mayor's Office</option>
+                <option value="Valencia Health Office">Valencia Health Office</option>
+                <option value="DOH Region VII">DOH Region VII</option>
+            </select>
+        </div>
+
+        <button class="primary-btn" onclick="createRealAdmin()">🚀 Create Account & Login</button>
+
+        <p style="text-align: center; margin-top: 20px;">
+            <a href="index.html" style="color: #60a5fa; text-decoration: none;">← Back to Login</a>
+        </p>
+    </div>
+
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script>
+        async function createRealAdmin() {
+            const name = document.getElementById('setup-name').value;
+            const email = document.getElementById('setup-email').value;
+            const password = document.getElementById('setup-password').value;
+
+            if (!name || !email || !password) {
+                alert('Please fill in everything!');
+                return;
+            }
+
+            if (!window.SUPABASE_CONFIGURED) {
+                alert('⚠️ Supabase Keys are missing. Please check js/supabase-config.js first!');
+                return;
+            }
+
+            try {
+                // 1. Create User in Supabase
+                const { data, error } = await window.supabaseClient
+                    .from('users')
+                    .insert([{
+                        full_name: name,
+                        email: email,
+                        password: password,
+                        role: 'Admin',
+                        phone: 'ADMIN-' + Date.now().toString().slice(-4)
+                    }])
+                    .select();
+
+                if (error) throw error;
+
+                const newUser = data[0];
+
+                // 2. Create Admin Detail Record
+                const office = document.getElementById('setup-office').value;
+                const { error: adminError } = await window.supabaseClient
+                    .from('admins')
+                    .insert([{
+                        id: newUser.id,
+                        office: office
+                    }]);
+
+                if (adminError) throw adminError;
+
+                // 3. Log them in locally
+                const adminData = {
+                    id: newUser.id,
+                    username: email,
+                    name: name,
+                    office: office,
+                    loginTime: new Date().toISOString()
+                };
+                localStorage.setItem('adminUser', JSON.stringify(adminData));
+
+                alert('✅ Admin Created Successfully in Supabase!');
+                window.location.href = 'dashboard.html';
+
+            } catch (err) {
+                console.error(err);
+                alert('Error: ' + err.message);
+            }
+        }
+    </script>
+</body>
+
+</html>

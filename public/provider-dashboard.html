@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provider Dashboard - Home Service Connect</title>
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1e293b">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/provider.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Provider Dashboard Screen -->
+        <section id="provider-dashboard" class="screen">
+            <header class="dash-header">
+                <div>
+                    <h2 id="provider-welcome">Good Morning, Provider! 👋</h2>
+                    <p class="status-indicator">● Active & Visible</p>
+                </div>
+                <div class="toggle-container">
+                    <label class="switch">
+                        <input type="checkbox" id="provider-status-toggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </header>
+
+            <div class="earnings-card">
+                <p>Today's Earnings</p>
+                <h3>₱1,250.00</h3>
+                <div class="stats-row">
+                    <div><span>Jobs</span>
+                        <p>3</p>
+                    </div>
+                    <div><span>Rating</span>
+                        <p>⭐ 5.0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Verification Progress -->
+            <div class="verification-card">
+                <div class="v-header">
+                    <span>Profile Strength</span>
+                    <span>75%</span>
+                </div>
+                <div class="v-bar">
+                    <div class="v-progress" style="width: 75%"></div>
+                </div>
+                <p class="v-tip">Upload ID to get 100% Verified Badge</p>
+            </div>
+
+            <h3>New Job Requests</h3>
+            <div class="request-card pulsing">
+                <div class="request-main">
+                    <h4>Elena Moore</h4>
+                    <p>Hilot (Full Body) • Brgy. Bagacay</p>
+                    <span class="dist-tag">800m away</span>
+                </div>
+                <div class="request-actions">
+                    <button class="accept-btn" onclick="acceptJob()">Accept</button>
+                    <button class="decline-btn" onclick="declineJob()">Decline</button>
+                </div>
+            </div>
+
+            <!-- Today's Schedule -->
+            <h3>Your Agenda</h3>
+            <div class="agenda-timeline">
+                <div class="agenda-item">
+                    <div class="time">9:00 AM</div>
+                    <div class="task">
+                        <h4>House Repair</h4>
+                        <p>Brgy. Taclobo • ₱500</p>
+                    </div>
+                </div>
+                <div class="agenda-item completed">
+                    <div class="time">Done</div>
+                    <div class="task">
+                        <h4>Electrical Checkup</h4>
+                        <p>Brgy. Bantayan • ₱350</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Bar -->
+        <nav id="nav-provider" class="bottom-nav">
+            <div class="nav-item active">📈<span>Stats</span></div>
+            <div class="nav-item">📋<span>My Jobs</span></div>
+            <div class="nav-item">💰<span>Wallet</span></div>
+            <div class="nav-item">👤<span>Profile</span></div>
+        </nav>
+    </div>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/provider.js"></script>
+</body>
+
+</html>

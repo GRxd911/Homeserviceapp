@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Dashboard - Home Service Connect</title>
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1e293b">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/client.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Client Dashboard Screen -->
+        <section id="client-dashboard" class="screen">
+            <header class="dash-header">
+                <div class="location-bar" id="user-location">📍 Detecting Location...</div>
+                <div class="user-avatar">👤</div>
+            </header>
+
+            <div class="user-welcome">
+                <p class="greeting">Good Morning, <span id="client-name">User</span>! 👋</p>
+                <p class="sub-greeting">What service do you need today?</p>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="search-area">
+                <input type="text" placeholder="🔍 Search for services...">
+            </div>
+
+            <!-- Service Categories -->
+            <div class="categories">
+                <div class="cat-chip active">All</div>
+                <div class="cat-chip">Hilot</div>
+                <div class="cat-chip">Electrician</div>
+                <div class="cat-chip">Plumber</div>
+                <div class="cat-chip">Carpenter</div>
+            </div>
+
+            <!-- Upcoming Appointment -->
+            <div class="section-header">
+                <h3>Upcoming Sessions</h3>
+                <span class="view-all">View All →</span>
+            </div>
+            <div class="appointment-slider" id="upcoming-appointments">
+                <!-- Dynamic Content -->
+            </div>
+
+            <!-- Nearest Verified Experts -->
+            <div class="section-header">
+                <h3>Recommended Experts</h3>
+                <span class="view-all">See All →</span>
+            </div>
+            <div class="provider-list" id="experts-list">
+                <!-- Dynamic Content -->
+            </div>
+
+            <!-- Re-book Section -->
+            <h3>Re-book Previous Pros</h3>
+            <div class="rebook-slider" id="rebook-list">
+                <!-- Dynamic Content -->
+            </div>
+        </section>
+
+        <!-- Navigation Bar -->
+        <nav id="nav-client" class="bottom-nav">
+            <div class="nav-item active">🏠<span>Home</span></div>
+            <div class="nav-item">📅<span>Bookings</span></div>
+            <div class="nav-item">💬<span>Chat</span></div>
+            <div class="nav-item">👤<span>Account</span></div>
+        </nav>
+    </div>
+
+    <script src="js/navigation.js"></script>
+    <script src="js/client.js"></script>
+</body>
+
+</html>

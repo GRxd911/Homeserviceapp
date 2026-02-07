@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LGU Admin Login - Home Service Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body class="admin-body">
+    <div class="admin-login-container">
+        <div class="admin-login-card">
+            <div class="admin-logo">
+                <div class="icon-circle">🏛️</div>
+                <h1>LGU Admin Portal</h1>
+                <p class="tagline">Home Service Connect Management System</p>
+            </div>
+
+            <form id="admin-login-form" class="admin-form">
+                <h2>Administrator Login</h2>
+                <p class="instruction">Access restricted to authorized LGU personnel only</p>
+
+                <div class="input-group">
+                    <label>Admin Username</label>
+                    <input type="text" id="admin-username" placeholder="Enter your username" required
+                        autocomplete="username">
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="admin-password" placeholder="Enter your password" required
+                        autocomplete="current-password">
+                </div>
+
+                <div class="input-group">
+                    <label>LGU Office</label>
+                    <select id="admin-office" required>
+                        <option value="">Select your office</option>
+                        <option value="dumaguete-health">Dumaguete City Health Office</option>
+                        <option value="dumaguete-mayor">Dumaguete Mayor's Office</option>
+                        <option value="valencia-health">Valencia Health Office</option>
+                        <option value="doh-region7">DOH Region VII</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="primary-btn">Sign In to Admin Portal →</button>
+
+                <p style="text-align: center; margin-top: 20px; color: var(--text-muted); font-size: 0.85rem;">
+                    🔒 This is a secure government system. Unauthorized access is prohibited.
+                </p>
+            </form>
+
+            <div class="admin-footer">
+                <p>&copy; 2026 Home Service Connect | LGU Management System</p>
+                <p><a href="../index.html" style="color: var(--accent-color);">← Back to Main Site</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin-auth.js"></script>
+</body>
+
+</html>
